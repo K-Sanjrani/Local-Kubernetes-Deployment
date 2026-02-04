@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend-Backend Connection Test</title>
+</head>
+<body>
+    <h1>Frontend-Backend Connection Test</h1>
+    <button onclick="testConnection()">Test Backend Connection</button>
+    <div id="result"></div>
+
+    <script>
+        async function testConnection() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing connection...';
+
+            try {
+                // Test the root endpoint
+                const response = await fetch('http://localhost:8000/', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `<p>✅ Connected to backend successfully!</p><p>Version: ${data.version}</p>`;
+                    
+                    // Now test the auth endpoint
+                    resultDiv.innerHTML += '<p>Testing auth endpoint...</p>';
+                    
+                    const loginResponse = await fetch('http://localhost:8000/auth/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            email: "newuser@example.com",
+                            password: "password123"
+                        })
+                    });
+                    
+                    if (loginResponse.ok) {
+                        const loginData = await loginResponse.json();
+                        resultDiv.innerHTML += '<p>✅ Login endpoint working! Got token.</p>';
+                    } else {
+                        const errorData = await loginResponse.json();
+                        resultDiv.innerHTML += `<p>❌ Login endpoint error: ${JSON.stringify(errorData)}</p>`;
+                    }
+                } else {
+                    resultDiv.innerHTML = `❌ Failed to connect to backend. Status: ${response.status}`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p>❌ Error connecting to backend: ${error.message}</p>`;
+                console.error('Connection error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

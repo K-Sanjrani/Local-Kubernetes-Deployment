@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo Chatbot Connection Test</title>
+</head>
+<body>
+    <h1>Todo Chatbot Connection Test</h1>
+    <div id="status"></div>
+    <button onclick="testConnection()">Test Connection</button>
+    <div id="result"></div>
+
+    <script>
+        async function testConnection() {
+            const statusDiv = document.getElementById('status');
+            const resultDiv = document.getElementById('result');
+            
+            statusDiv.innerHTML = 'Testing connection to backend...';
+            
+            try {
+                // Test the backend API
+                const response = await fetch('http://localhost:8000/');
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    statusDiv.innerHTML = `✅ Connected to backend! Version: ${data.version}`;
+                    
+                    // Test authentication endpoints
+                    resultDiv.innerHTML = '<p>Testing authentication endpoints...</p>';
+                    
+                    // Try to login with test credentials
+                    const loginResponse = await fetch('http://localhost:8000/auth/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            email: "newuser@example.com",
+                            password: "password123"
+                        })
+                    });
+                    
+                    if (loginResponse.ok) {
+                        const loginData = await loginResponse.json();
+                        resultDiv.innerHTML += '<p>✅ Login endpoint working! Got token.</p>';
+                        
+                        // Test chat endpoint
+                        resultDiv.innerHTML += '<p>Testing chat endpoint...</p>';
+                        
+                        const chatResponse = await fetch('http://localhost:8000/api/testuser/chat?message=hello', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            }
+                        });
+                        
+                        if (chatResponse.ok) {
+                            resultDiv.innerHTML += '<p>✅ Chat endpoint working!</p>';
+                        } else {
+                            const chatError = await chatResponse.json();
+                            resultDiv.innerHTML += `<p>❌ Chat endpoint error: ${JSON.stringify(chatError)}</p>`;
+                        }
+                    } else {
+                        const loginError = await loginResponse.json();
+                        resultDiv.innerHTML += `<p>❌ Login endpoint error: ${JSON.stringify(loginError)}</p>`;
+                    }
+                } else {
+                    statusDiv.innerHTML = `❌ Failed to connect to backend. Status: ${response.status}`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `❌ Error connecting to backend: ${error.message}`;
+                console.error('Connection error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
