@@ -92,6 +92,16 @@
 - [x] T069 Conduct security review and penetration testing checklist
 - [x] T070 Prepare production deployment configurations
 
+## Phase 7: Deployment to Kubernetes
+
+- [x] T071 Create Dockerfiles for frontend and backend applications
+- [x] T072 Create Helm chart structure for the application
+- [x] T073 Implement frontend deployment and service templates in Helm
+- [x] T074 Implement backend deployment and service templates in Helm
+- [x] T075 Create deployment and status checking scripts
+- [x] T076 Test Helm chart with helm lint
+- [x] T077 Document deployment process in DEPLOYMENT_README.md
+
 ## Dependencies
 
 - **User Story 2 depends on**: Foundational phase (database models and MCP server setup)

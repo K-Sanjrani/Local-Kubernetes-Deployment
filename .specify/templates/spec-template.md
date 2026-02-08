@@ -84,14 +84,14 @@
 
 ### Functional Requirements
 
-- **FR-001**: System MUST allow users to add, list, update, complete, and delete tasks via natural language (Constitution III)
-- **FR-002**: System MUST use OpenAI Agents SDK for AI logic (Constitution II)
-- **FR-003**: System MUST expose task operations exclusively via MCP tools using the Official MCP SDK (Constitution II)
-- **FR-004**: System MUST maintain stateless APIs and MCP tools with database persistence (Constitution II)
-- **FR-005**: System MUST enforce authentication via Better Auth (Constitution II)
-- **FR-006**: System MUST ensure every user action maps to exactly one MCP tool invocation when applicable (Constitution III)
-- **FR-007**: System MUST persist and make recoverable conversation state (Constitution III)
-- **FR-008**: System MUST return tool calls in chat response for transparency (Constitution III)
+- **FR-001**: System MUST allow users to deploy applications to local Kubernetes cluster using Helm charts (Constitution III)
+- **FR-002**: System MUST use automation tools (Gordon, kubectl-ai, Kagent) for deployment operations (Constitution II)
+- **FR-003**: System MUST expose deployment operations exclusively via automation tools using official SDKs (Constitution II)
+- **FR-004**: System MUST maintain stateless deployment configurations with persistent storage (Constitution II)
+- **FR-005**: System MUST enforce security via RBAC, Network Policies, and secure container practices (Constitution II)
+- **FR-006**: System MUST ensure every deployment action maps to exactly one automation tool invocation when applicable (Constitution III)
+- **FR-007**: System MUST persist and make recoverable cluster state (Constitution III)
+- **FR-008**: System MUST return deployment status and logs for transparency (Constitution III)
 
 *Example of marking unclear requirements:*
 

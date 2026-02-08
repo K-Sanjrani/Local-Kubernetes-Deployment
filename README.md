@@ -1,118 +1,137 @@
-# Phase II Full-Stack Todo Application
+# Todo Chatbot Kubernetes Deployment
 
-This is the Phase II implementation of the Todo application, featuring a complete full-stack web application with user authentication and todo management capabilities.
+This repository contains the deployment configuration for the Todo Chatbot application on a local Kubernetes cluster using Minikube and Helm.
 
-## Features
+## Prerequisites
 
-- User registration and authentication
-- Todo management (create, read, update, delete)
-- Mark todos as complete/incomplete
-- User-specific data isolation
-- Responsive web interface
+- Docker Desktop running
+- Minikube installed and configured
+- kubectl installed
+- Helm installed
+- Node.js and npm (for building frontend if needed)
 
-## Tech Stack
+## Docker Setup
 
-- **Backend**: Python with FastAPI
-- **Database**: PostgreSQL with SQLModel ORM
-- **Frontend**: Next.js with React
-- **Authentication**: JWT-based authentication
+The application includes Docker configurations for both frontend and backend:
 
-## Setup Instructions
+### Backend Docker Setup
+- Dockerfile: `backend/Dockerfile`
+- .dockerignore: `backend/.dockerignore`
+- Build command: `docker build -t todo-backend:latest .` (from backend directory)
 
-### Backend Setup
+### Frontend Docker Setup
+- Dockerfile: `frontend/Dockerfile`
+- .dockerignore: `frontend/.dockerignore`
+- Build command: `docker build -t todo-frontend:latest .` (from frontend directory)
 
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
+## Deployment Scripts
 
-2. Create a virtual environment and activate it:
-   ```bash
-   python -m venv venv
-   # On Windows:
-   venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
+### 1. build-images.sh
+Builds the Docker images for the frontend and backend applications.
 
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+# Make the script executable
+chmod +x src/scripts/build-images.sh
 
-4. Set up environment variables by copying `.env.example` to `.env` and updating the values
-
-5. Run the application:
-   ```bash
-   uvicorn src.main:app --reload
-   ```
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-3. Set up environment variables by creating a `.env.local` file with:
-   ```
-   NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
-   ```
-
-4. Run the development server:
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-## API Endpoints
-
-- `POST /auth/register` - Register a new user
-- `POST /auth/login` - Authenticate a user
-- `GET /api/todos` - Get all todos for the authenticated user
-- `POST /api/todos` - Create a new todo
-- `GET /api/todos/{id}` - Get a specific todo
-- `PUT /api/todos/{id}` - Update a specific todo
-- `DELETE /api/todos/{id}` - Delete a specific todo
-- `PATCH /api/todos/{id}/toggle-complete` - Toggle completion status
-
-## Project Structure
-
-```
-backend/
-├── src/
-│   ├── models/      # Data models
-│   ├── services/    # Business logic
-│   ├── api/         # API routes
-│   ├── auth/        # Authentication logic
-│   └── utils/       # Utilities
-└── requirements.txt
-
-frontend/
-├── src/
-│   ├── components/  # Reusable components
-│   ├── pages/       # Page components
-│   ├── services/    # API service functions
-│   ├── hooks/       # Custom hooks
-│   └── context/     # React context providers
-└── package.json
+# Run the script
+./src/scripts/build-images.sh
 ```
 
-## Environment Variables
+### 2. deploy-to-minikube.sh
+Deploys the Todo Chatbot application to a local Minikube cluster.
 
-### Backend (.env)
-- `DATABASE_URL` - Database connection string
-- `SECRET_KEY` - Secret key for JWT signing
-- `ALGORITHM` - Algorithm for JWT encoding
-- `ACCESS_TOKEN_EXPIRE_MINUTES` - Token expiration time
+```bash
+# Make the script executable
+chmod +x src/scripts/deploy-to-minikube.sh
 
-### Frontend (.env.local)
-- `NEXT_PUBLIC_API_BASE_URL` - Backend API base URL
+# Run the deployment
+./src/scripts/deploy-to-minikube.sh
+```
+
+### 3. check-status.sh
+Checks the status of the deployed application.
+
+```bash
+# Make the script executable
+chmod +x src/scripts/check-status.sh
+
+# Run the status check
+./src/scripts/check-status.sh
+```
+
+### 4. troubleshoot.sh
+Diagnoses common issues with the deployment.
+
+```bash
+# Make the script executable
+chmod +x src/scripts/troubleshoot.sh
+
+# Run troubleshooting
+./src/scripts/troubleshoot.sh
+```
+
+## Manual Deployment Steps
+
+If you prefer to deploy manually instead of using the scripts:
+
+1. Start Minikube:
+   ```bash
+   minikube start --driver=docker
+   ```
+
+2. Set Docker environment to Minikube:
+   ```bash
+   eval $(minikube docker-env)
+   ```
+
+3. Build Docker images:
+   ```bash
+   docker build -f src/docker/frontend.Dockerfile -t todo-frontend:latest .
+   docker build -f backend/Dockerfile -t todo-backend:latest .
+   ```
+
+4. Deploy using Helm:
+   ```bash
+   cd todo-chatbot-chart
+   helm install todo-chatbot . --values values.yaml
+   ```
+
+5. Access the application:
+   ```bash
+   minikube service todo-frontend-service
+   ```
+
+## Architecture
+
+The application consists of two main components:
+
+1. **Frontend**: A Next.js application that provides the user interface
+2. **Backend**: A FastAPI application that provides the API endpoints
+
+Both components are containerized and deployed as Kubernetes deployments with corresponding services.
+
+## Helm Chart Structure
+
+The Helm chart is located at `todo-chatbot-chart/` and includes:
+
+- `Chart.yaml`: Chart metadata
+- `values.yaml`: Default configuration values
+- `templates/`: Kubernetes manifest templates
+  - `frontend-deployment.yaml`: Frontend deployment definition
+  - `frontend-service.yaml`: Frontend service definition
+  - `backend-deployment.yaml`: Backend deployment definition
+  - `backend-service.yaml`: Backend service definition
+  - `_helpers.tpl`: Template helper functions
+  - `NOTES.txt`: Post-installation notes
+
+## Troubleshooting
+
+Common issues and solutions:
+
+1. **Minikube won't start**: Ensure Docker Desktop is running and you have sufficient resources allocated to Docker.
+
+2. **Images not found**: Make sure you've run `eval $(minikube docker-env)` before building images.
+
+3. **Application not accessible**: Check if the services are properly exposed and if there are any network policies blocking access.
+
+4. **Pods stuck in 'Pending' state**: Check if there are sufficient resources in the cluster or if there are any node selector constraints preventing scheduling.

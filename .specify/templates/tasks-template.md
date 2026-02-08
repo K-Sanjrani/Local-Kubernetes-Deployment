@@ -62,84 +62,84 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework with Neon PostgreSQL
-- [ ] T005 [P] Implement authentication/authorization framework with Better Auth
-- [ ] T006 [P] Setup API routing and middleware structure with FastAPI
-- [ ] T007 Create base models/entities that all stories depend on using SQLModel
-- [ ] T008 Configure error handling and logging infrastructure
+- [ ] T004 Setup Kubernetes cluster configuration with Minikube
+- [ ] T005 [P] Configure RBAC and security policies for cluster
+- [ ] T006 [P] Setup networking infrastructure (Services, Ingress)
+- [ ] T007 Create base deployment configurations that all stories depend on
+- [ ] T008 Configure monitoring and logging infrastructure
 - [ ] T009 Setup environment configuration management
-- [ ] T010 [P] Integrate OpenAI Agents SDK for AI logic
-- [ ] T011 [P] Implement MCP tools framework using Official MCP SDK
-- [ ] T012 Configure stateless API architecture with database persistence
+- [ ] T010 [P] Integrate automation tools (Gordon, kubectl-ai, Kagent)
+- [ ] T011 [P] Implement deployment tools framework using official SDKs
+- [ ] T012 Configure stateless application architecture with persistent storage
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
 ---
 
-## Phase 3: User Story 1 - Natural Language Todo Management (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - Application Deployment (Priority: P1) 🎯 MVP
 
-**Goal**: Enable users to add, list, update, complete, and delete tasks via natural language commands
+**Goal**: Enable users to deploy containerized applications to local Kubernetes cluster using Helm charts
 
-**Independent Test**: User can interact with the system using natural language to manage their todos and see the results reflected in the database
+**Independent Test**: User can deploy an application to the cluster using Helm charts and access it via exposed services
 
 ### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T013 [P] [US1] Contract test for natural language processing endpoint in tests/contract/test_nlp.py
-- [ ] T014 [P] [US1] Integration test for complete user journey with OpenAI Agents in tests/integration/test_conversation_flow.py
+- [ ] T013 [P] [US1] Contract test for Helm chart deployment in tests/contract/test_helm_deployment.py
+- [ ] T014 [P] [US1] Integration test for complete application deployment flow in tests/integration/test_deployment_flow.py
 
 ### Implementation for User Story 1
 
-- [ ] T015 [P] [US1] Create Todo model in src/models/todo.py with SQLModel
-- [ ] T016 [P] [US1] Create User model in src/models/user.py with SQLModel
-- [ ] T017 [US1] Implement Todo service in src/services/todo_service.py (depends on T015, T016)
-- [ ] T018 [US1] Implement natural language processing with OpenAI Agents SDK in src/ai/nlp_handler.py
-- [ ] T019 [US1] Add validation and error handling for natural language inputs
-- [ ] T020 [US1] Add logging for conversation state and user interactions
+- [ ] T015 [P] [US1] Create application deployment configuration in deployments/app.yaml
+- [ ] T016 [P] [US1] Create service configuration in services/app-service.yaml
+- [ ] T017 [US1] Implement deployment automation in src/deploy/deploy_service.py (depends on T015, T016)
+- [ ] T018 [US1] Implement Helm chart templating with automation tools
+- [ ] T019 [US1] Add validation and error handling for deployment configurations
+- [ ] T020 [US1] Add logging for deployment state and cluster operations
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
 ---
 
-## Phase 4: User Story 2 - MCP Tools Integration (Priority: P2)
+## Phase 4: User Story 2 - Deployment Automation (Priority: P2)
 
-**Goal**: Expose all task operations exclusively via MCP tools using the Official MCP SDK
+**Goal**: Expose all deployment operations exclusively via automation tools using official SDKs
 
-**Independent Test**: Every user action maps to exactly one MCP tool invocation when applicable, with tool calls returned in chat response for transparency
+**Independent Test**: Every deployment action maps to exactly one automation tool invocation when applicable, with deployment status returned for transparency
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T021 [P] [US2] Contract test for MCP tools integration in tests/contract/test_mcp_tools.py
-- [ ] T022 [P] [US2] Integration test for tool call transparency in tests/integration/test_tool_calls.py
+- [ ] T021 [P] [US2] Contract test for automation tools integration in tests/contract/test_automation_tools.py
+- [ ] T022 [P] [US2] Integration test for deployment status transparency in tests/integration/test_deployment_status.py
 
 ### Implementation for User Story 2
 
-- [ ] T023 [P] [US2] Create MCP tools definition for todo operations in src/mcp/tools.py
-- [ ] T024 [US2] Implement MCP tools handler in src/mcp/handler.py
-- [ ] T025 [US2] Integrate MCP tools with natural language processing in src/ai/nlp_handler.py
-- [ ] T026 [US2] Add tool call logging and transparency features
+- [ ] T023 [P] [US2] Create automation tools definition for deployment operations in src/automation/tools.py
+- [ ] T024 [US2] Implement automation tools handler in src/automation/handler.py
+- [ ] T025 [US2] Integrate automation tools with Helm chart deployment in src/deploy/deploy_service.py
+- [ ] T026 [US2] Add deployment status logging and transparency features
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
 ---
 
-## Phase 5: User Story 3 - Conversation State Management (Priority: P3)
+## Phase 5: User Story 3 - Cluster State Management (Priority: P3)
 
-**Goal**: Persist and make recoverable conversation state with stateless APIs
+**Goal**: Persist and make recoverable cluster state with stateless deployments
 
-**Independent Test**: Conversation state persists across sessions and is recoverable when the system restarts
+**Independent Test**: Cluster state persists across restarts and is recoverable when the system restarts
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T027 [P] [US3] Contract test for conversation state persistence in tests/contract/test_state_persistence.py
-- [ ] T028 [P] [US3] Integration test for session recovery in tests/integration/test_session_recovery.py
+- [ ] T027 [P] [US3] Contract test for cluster state persistence in tests/contract/test_cluster_state.py
+- [ ] T028 [P] [US3] Integration test for cluster recovery in tests/integration/test_cluster_recovery.py
 
 ### Implementation for User Story 3
 
-- [ ] T029 [P] [US3] Create Conversation model in src/models/conversation.py with SQLModel
-- [ ] T030 [US3] Implement Conversation service in src/services/conversation_service.py
-- [ ] T031 [US3] Integrate conversation persistence with OpenAI Agents in src/ai/nlp_handler.py
+- [ ] T029 [P] [US3] Create PersistentVolume configuration in storage/pv.yaml
+- [ ] T030 [US3] Implement cluster state service in src/cluster/state_service.py
+- [ ] T031 [US3] Integrate cluster persistence with deployment automation in src/deploy/deploy_service.py
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -158,7 +158,7 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX Performance optimization across all stories
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
 - [ ] TXXX Security hardening
-- [ ] TXXX Implement full auditability of prompts, plans, and iterations
+- [ ] TXXX Implement full auditability of deployment plans, configurations, and operations
 - [ ] TXXX Run quickstart.md validation
 
 ---

@@ -1,6 +1,7 @@
-description = "Reverse engineer a codebase into SDD-RI artifacts (spec, plan, tasks, intelligence)"
+---
+description: Reverse engineer a codebase into SDD-RI artifacts (spec, plan, tasks, intelligence)
+---
 
-prompt = """
 ---
 description: Reverse engineer a codebase into SDD-RI artifacts (spec, plan, tasks, intelligence)
 ---
@@ -59,7 +60,7 @@ find [codebase-path] -name "*.json" -o -name "*.yaml" -o -name "*.toml" -o -name
 grep -r "if __name__ == '__main__'" [codebase-path] --include="*.py"
 
 # TypeScript/JavaScript entry points
-grep -r "express\\(\\)\\|fastify\\(\\)\\|app.listen" [codebase-path] --include="*.ts" --include="*.js"
+grep -r "express\(\)\|fastify\(\)\|app.listen" [codebase-path] --include="*.ts" --include="*.js"
 
 # Go entry points
 grep -r "func main()" [codebase-path] --include="*.go"
@@ -91,7 +92,7 @@ cat [codebase-path]/pom.xml [codebase-path]/build.gradle 2>/dev/null
 find [codebase-path] -name "*test*" -o -name "*spec*" | head -20
 
 # Identify test frameworks
-grep -r "import.*pytest\\|unittest\\|jest\\|mocha\\|testing" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -10
+grep -r "import.*pytest\|unittest\|jest\|mocha\|testing" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -10
 ```
 
 ### Step 1.5: Read Existing Documentation
@@ -132,13 +133,13 @@ Execute these six analysis dimensions systematically:
 
 ```bash
 # Find API endpoints/routes
-grep -r "route\\|@app\\|@get\\|@post\\|@put\\|@delete\\|router\\." [codebase-path] --include="*.py" --include="*.ts" --include="*.js" | head -30
+grep -r "route\|@app\|@get\|@post\|@put\|@delete\|router\." [codebase-path] --include="*.py" --include="*.ts" --include="*.js" | head -30
 
 # Find public interfaces
-grep -r "class.*public\\|export class\\|export function\\|def.*public" [codebase-path] | head -30
+grep -r "class.*public\|export class\|export function\|def.*public" [codebase-path] | head -30
 
 # Find CLI commands
-grep -r "argparse\\|cobra\\|click\\|commander" [codebase-path] --include="*.py" --include="*.go" --include="*.js" | head -20
+grep -r "argparse\|cobra\|click\|commander" [codebase-path] --include="*.py" --include="*.go" --include="*.js" | head -20
 ```
 
 **For each interface discovered**:
@@ -151,22 +152,22 @@ grep -r "argparse\\|cobra\\|click\\|commander" [codebase-path] --include="*.py" 
 
 **Performance patterns**:
 ```bash
-grep -r "cache\\|redis\\|memcached\\|async\\|await\\|pool" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
+grep -r "cache\|redis\|memcached\|async\|await\|pool" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
 ```
 
 **Security patterns**:
 ```bash
-grep -r "auth\\|jwt\\|bcrypt\\|encrypt\\|sanitize\\|validate" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
+grep -r "auth\|jwt\|bcrypt\|encrypt\|sanitize\|validate" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
 ```
 
 **Reliability patterns**:
 ```bash
-grep -r "retry\\|circuit.breaker\\|fallback\\|timeout" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
+grep -r "retry\|circuit.breaker\|fallback\|timeout" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
 ```
 
 **Observability patterns**:
 ```bash
-grep -r "log\\|logger\\|metric\\|trace\\|monitor" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
+grep -r "log\|logger\|metric\|trace\|monitor" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
 ```
 
 #### 1.4 Constraint Discovery
@@ -174,13 +175,13 @@ grep -r "log\\|logger\\|metric\\|trace\\|monitor" [codebase-path] --include="*.p
 **External integrations**:
 ```bash
 # Database connections
-grep -r "postgresql\\|mysql\\|mongodb\\|redis\\|sqlite" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
+grep -r "postgresql\|mysql\|mongodb\|redis\|sqlite" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
 
 # External APIs
-grep -r "http.get\\|requests.post\\|fetch\\|axios\\|http.Client" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
+grep -r "http.get\|requests.post\|fetch\|axios\|http.Client" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
 
 # Message queues
-grep -r "kafka\\|rabbitmq\\|sqs\\|pubsub\\|queue" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
+grep -r "kafka\|rabbitmq\|sqs\|pubsub\|queue" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
 ```
 
 ---
@@ -201,17 +202,17 @@ ls -la [codebase-path]/
 
 **Questions to ask**:
 - Is there clear separation of concerns?
-- What's the dependency flow? (UI → Service → Data)
+- What's the dependency flow? (UI -> Service -> Data)
 - Are layers respected or violated?
 
 #### 2.2 Design Pattern Identification
 
 ```bash
 # Find pattern keywords in code
-grep -r "Factory\\|Builder\\|Singleton\\|Adapter\\|Strategy\\|Observer\\|Command\\|Decorator" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
+grep -r "Factory\|Builder\|Singleton\|Adapter\|Strategy\|Observer\|Command\|Decorator" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
 
 # Find interface/abstract class definitions
-grep -r "interface\\|abstract class\\|Protocol\\|ABC" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
+grep -r "interface\|abstract class\|Protocol\|ABC" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
 ```
 
 #### 2.3 Architectural Style Classification
@@ -228,12 +229,12 @@ find [codebase-path] -type d -name "*domain*" -o -name "*infrastructure*" -o -na
 
 **Check for Event-Driven**:
 ```bash
-grep -r "event\\|emit\\|publish\\|subscribe\\|listener\\|handler" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
+grep -r "event\|emit\|publish\|subscribe\|listener\|handler" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | wc -l
 ```
 
 **Check for CQRS**:
 ```bash
-grep -r "command\\|query\\|CommandHandler\\|QueryHandler" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
+grep -r "command\|query\|CommandHandler\|QueryHandler" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
 ```
 
 #### 2.4 Data Flow Tracing
@@ -272,30 +273,30 @@ For each major module/package:
 
 ```bash
 # External service calls
-grep -rn "http.get\\|requests.post\\|fetch\\|axios\\|http.Client" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
+grep -rn "http.get\|requests.post\|fetch\|axios\|http.Client" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
 
 # Database queries
-grep -rn "SELECT\\|INSERT\\|UPDATE\\|DELETE\\|query\\|execute\\|find\\|create\\|save" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
+grep -rn "SELECT\|INSERT\|UPDATE\|DELETE\|query\|execute\|find\|create\|save" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -20
 
 # Queue/messaging
-grep -rn "publish\\|subscribe\\|send_message\\|consume\\|produce" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
+grep -rn "publish\|subscribe\|send_message\|consume\|produce" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
 ```
 
 #### 3.4 Cross-Cutting Concern Identification
 
 **Logging**:
 ```bash
-grep -r "logger\\|log\\." [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -10
+grep -r "logger\|log\." [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -10
 ```
 
 **Error Handling**:
 ```bash
-grep -r "try:\\|catch\\|except\\|error\\|Error" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -10
+grep -r "try:\|catch\|except\|error\|Error" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -10
 ```
 
 **Configuration**:
 ```bash
-grep -r "config\\|env\\|settings\\|getenv" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -10
+grep -r "config\|env\|settings\|getenv" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -10
 ```
 
 ---
@@ -314,7 +315,7 @@ grep -r "config\\|env\\|settings\\|getenv" [codebase-path] --include="*.py" --in
 **Look for**:
 ```bash
 # Find repeated function/method names
-grep -rh "def \\|func \\|function " [codebase-path] --include="*.py" --include="*.go" --include="*.ts" | sort | uniq -c | sort -rn | head -20
+grep -rh "def \|func \|function " [codebase-path] --include="*.py" --include="*.go" --include="*.ts" | sort | uniq -c | sort -rn | head -20
 ```
 
 #### 4.2 Implicit Expertise Detection
@@ -322,7 +323,7 @@ grep -rh "def \\|func \\|function " [codebase-path] --include="*.py" --include="
 **Find important comments** (reveal tacit knowledge):
 ```bash
 # Comments with keywords indicating critical knowledge
-grep -rn "IMPORTANT:\\|NOTE:\\|WARNING:\\|SECURITY:\\|TODO:\\|HACK:\\|FIXME:" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -30
+grep -rn "IMPORTANT:\|NOTE:\|WARNING:\|SECURITY:\|TODO:\|HACK:\|FIXME:" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" | head -30
 ```
 
 #### 4.3 Architecture Decision Extraction
@@ -332,7 +333,7 @@ grep -rn "IMPORTANT:\\|NOTE:\\|WARNING:\\|SECURITY:\\|TODO:\\|HACK:\\|FIXME:" [c
 find [codebase-path] -name "*decision*" -o -name "*ADR*" -o -name "architecture.md"
 
 # Look for significant comments about choices
-grep -rn "chosen because\\|decided to\\|alternative\\|tradeoff" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" --include="*.md"
+grep -rn "chosen because\|decided to\|alternative\|tradeoff" [codebase-path] --include="*.py" --include="*.ts" --include="*.go" --include="*.md"
 ```
 
 #### 4.4 Skill Candidate Identification
@@ -394,13 +395,13 @@ cd [codebase-path] && go test -cover ./... 2>/dev/null
 **Potential security issues**:
 ```bash
 # Code injection risks
-grep -rn "eval\\|exec\\|system\\|shell" [codebase-path] --include="*.py" --include="*.js"
+grep -rn "eval\|exec\|system\|shell" [codebase-path] --include="*.py" --include="*.js"
 
 # Hardcoded secrets
-grep -rn "password.*=.*\\"\\|api_key.*=.*\\"\\|secret.*=.*\\"" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
+grep -rn "password.*=.*\"\|api_key.*=.*\"\|secret.*=.*\"" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
 
 # SQL injection risks
-grep -rn "execute.*%\\|query.*format\\|SELECT.*+" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
+grep -rn "execute.*%\|query.*format\|SELECT.*+" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
 ```
 
 #### 5.4 Observability Gaps
@@ -413,16 +414,16 @@ grep -rn "execute.*%\\|query.*format\\|SELECT.*+" [codebase-path] --include="*.p
 
 ```bash
 # Structured logging
-grep -r "json\\|structured" [codebase-path] --include="*log*"
+grep -r "json\|structured" [codebase-path] --include="*log*"
 
 # Metrics
-grep -r "prometheus\\|statsd\\|metric" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
+grep -r "prometheus\|statsd\|metric" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
 
 # Tracing
-grep -r "trace\\|span\\|opentelemetry" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
+grep -r "trace\|span\|opentelemetry" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
 
 # Health checks
-grep -rn "/health\\|/ready\\|/alive" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
+grep -rn "/health\|/ready\|/alive" [codebase-path] --include="*.py" --include="*.ts" --include="*.go"
 ```
 
 ---
@@ -606,7 +607,7 @@ Create implementation plan:
 - **Components**:
   - [controllers/]: Request handlers
   - [middleware/]: Auth, logging, error handling
-- **Dependencies**: → Service Layer
+- **Dependencies**: -> Service Layer
 - **Technology**: [Flask, Express, Gin]
 
 ### Layer 2: [Business Logic/Service Layer]
@@ -614,7 +615,7 @@ Create implementation plan:
 - **Components**:
   - [services/]: Business logic implementations
   - [domain/]: Domain models
-- **Dependencies**: → Data Layer, → External Services
+- **Dependencies**: -> Data Layer, -> External Services
 - **Technology**: [Python classes, TypeScript services]
 
 ### Layer 3: [Data/Persistence Layer]
@@ -622,7 +623,7 @@ Create implementation plan:
 - **Components**:
   - [repositories/]: Data access objects
   - [models/]: ORM models
-- **Dependencies**: → Database
+- **Dependencies**: -> Database
 - **Technology**: [SQLAlchemy, Prisma, GORM]
 
 ## Design Patterns Applied
@@ -963,7 +964,7 @@ This task breakdown represents how to rebuild this system from scratch using the
 
 ### Task 7.3: End-to-End Tests
 - [ ] Critical user journeys:
-  - User registration → Login → Purchase → Logout
+  - User registration -> Login -> Purchase -> Logout
   - [Other critical flows]
 - [ ] Test against staging environment
 - [ ] Automated with [Selenium, Playwright, Cypress]
@@ -1003,7 +1004,7 @@ This task breakdown represents how to rebuild this system from scratch using the
 
 ### Task 8.3: CI/CD Pipeline
 - [ ] GitHub Actions / GitLab CI / Jenkins
-- [ ] Stages: Lint → Test → Build → Deploy
+- [ ] Stages: Lint -> Test -> Build -> Deploy
 - [ ] Automated testing in pipeline
 - [ ] Deployment to staging on merge to main
 - [ ] Manual approval for production
@@ -1075,7 +1076,7 @@ This document captures the reusable intelligence embedded in the codebase—patt
 - What error categories exist in this system? (Client errors 4xx, server errors 5xx, network errors)
 - Should errors be retryable or terminal?
 - What information helps debugging without exposing security details?
-- How do errors propagate through layers (API → Service → Data)?
+- How do errors propagate through layers (API -> Service -> Data)?
 
 **Principles**:
 - **Never expose internal details**: Stack traces in development only, generic messages in production
@@ -1087,35 +1088,8 @@ This document captures the reusable intelligence embedded in the codebase—patt
 **Implementation Pattern** (observed in codebase):
 ```python
 # Extracted from: [file: src/api/errors.py, lines 15-45]
-class APIError(Exception):
-    """Base exception for all API errors"""
-
-    def __init__(self, code: str, message: str, status: int = 400, details: dict = None):
-        self.code = code
-        self.message = message
-        self.status = status
-        self.details = details or {}
-
-    def to_response(self):
-        """Convert to JSON response format"""
-        return {
-            "error": {
-                "code": self.code,
-                "message": self.message,
-                "details": self.details,
-                "request_id": get_request_id(),
-                "timestamp": datetime.utcnow().isoformat()
-            }
-        }, self.status
-
-# Usage pattern:
-if not user:
-    raise APIError(
-        code="USER_NOT_FOUND",
-        message="User with specified ID does not exist",
-        status=404,
-        details={"user_id": user_id}
-    )
+# This section would contain the error handling implementation pattern
+# but the actual implementation details would come from the analyzed codebase
 ```
 
 **When to apply**:
@@ -1149,38 +1123,8 @@ if not user:
 **Implementation Pattern** (observed in codebase):
 ```python
 # Extracted from: [file: src/db/connection.py, lines 20-55]
-from sqlalchemy import create_engine, pool
-
-# Connection pool configuration
-engine = create_engine(
-    DATABASE_URL,
-    poolclass=pool.QueuePool,
-    pool_size=10,              # Max connections in pool
-    max_overflow=20,           # Additional connections beyond pool_size
-    pool_timeout=30,           # Seconds to wait for connection
-    pool_recycle=3600,         # Recycle connections after 1 hour
-    pool_pre_ping=True,        # Test connection before using
-    echo=False                 # Don't log SQL (production)
-)
-
-# Context manager for connection lifecycle
-@contextmanager
-def get_db_session():
-    """Provide transactional scope around operations"""
-    session = Session(bind=engine)
-    try:
-        yield session
-        session.commit()
-    except Exception:
-        session.rollback()
-        raise
-    finally:
-        session.close()
-
-# Usage pattern:
-with get_db_session() as session:
-    user = session.query(User).filter_by(id=user_id).first()
-    # Connection automatically returned to pool on context exit
+# This section would contain the database connection management implementation pattern
+# but the actual implementation details would come from the analyzed codebase
 ```
 
 **When to apply**:
@@ -1214,48 +1158,8 @@ with get_db_session() as session:
 **Implementation Pattern** (observed in codebase):
 ```python
 # Extracted from: [file: src/api/validators.py, lines 10-60]
-from pydantic import BaseModel, EmailStr, validator
-
-class CreateUserRequest(BaseModel):
-    """Validation schema for user creation"""
-    email: EmailStr                    # Email format validation
-    username: str
-    password: str
-    age: int
-
-    @validator('username')
-    def username_alphanumeric(cls, v):
-        """Username must be alphanumeric"""
-        if not v.isalnum():
-            raise ValueError('Username must contain only letters and numbers')
-        if len(v) < 3 or len(v) > 20:
-            raise ValueError('Username must be 3-20 characters')
-        return v
-
-    @validator('password')
-    def password_strength(cls, v):
-        """Password must meet strength requirements"""
-        if len(v) < 8:
-            raise ValueError('Password must be at least 8 characters')
-        if not any(c.isupper() for c in v):
-            raise ValueError('Password must contain uppercase letter')
-        if not any(c.isdigit() for c in v):
-            raise ValueError('Password must contain digit')
-        return v
-
-    @validator('age')
-    def age_range(cls, v):
-        """Age must be reasonable"""
-        if v < 13 or v > 120:
-            raise ValueError('Age must be between 13 and 120')
-        return v
-
-# Usage in API endpoint:
-@app.post("/users")
-def create_user(request: CreateUserRequest):  # Automatic validation
-    # If we reach here, all validation passed
-    user = UserService.create(request.dict())
-    return user.to_dict()
+# This section would contain the input validation implementation pattern
+# but the actual implementation details would come from the analyzed codebase
 ```
 
 **When to apply**:
@@ -1381,33 +1285,33 @@ The system needs:
 **Structure**:
 ```python
 class UserRepository:
-    """Abstract data access for User entity"""
+    # Abstract data access for User entity
 
     def find_by_id(self, user_id: int) -> Optional[User]:
-        """Find user by ID"""
+        # Find user by ID
         pass
 
     def find_by_email(self, email: str) -> Optional[User]:
-        """Find user by email"""
+        # Find user by email
         pass
 
     def create(self, user_data: dict) -> User:
-        """Create new user"""
+        # Create new user
         pass
 
     def update(self, user_id: int, updates: dict) -> User:
-        """Update existing user"""
+        # Update existing user
         pass
 
     def delete(self, user_id: int) -> bool:
-        """Soft-delete user"""
+        # Soft-delete user
         pass
 ```
 
 **Benefits**:
 - Decouples business logic from data access
 - Testable (can mock repositories)
-- Swappable implementations (SQL → NoSQL)
+- Swappable implementations (SQL -> NoSQL)
 
 **When to apply**: All entity persistence
 
@@ -1420,7 +1324,7 @@ class UserRepository:
 **Structure**:
 ```python
 class OrderService:
-    """Business logic for order processing"""
+    # Business logic for order processing
 
     def __init__(self, order_repo, inventory_service, payment_service):
         self.order_repo = order_repo
@@ -1428,17 +1332,16 @@ class OrderService:
         self.payment_service = payment_service
 
     def create_order(self, user_id: int, items: List[OrderItem]) -> Order:
-        """
-        Create order with inventory validation and payment processing
-
-        Steps:
-        1. Validate inventory availability
-        2. Calculate totals
-        3. Process payment
-        4. Create order record
-        5. Update inventory
-        6. Send confirmation
-        """
+        # Create order with inventory validation and payment processing
+        #
+        # Steps:
+        # 1. Validate inventory availability
+        # 2. Calculate totals
+        # 3. Process payment
+        # 4. Create order record
+        # 5. Update inventory
+        # 6. Send confirmation
+        #
         # Orchestration logic here
         pass
 ```
@@ -1512,22 +1415,22 @@ class OrderService:
 
 ### Components Reusable As-Is
 
-1. **Error handling framework** → Portable to any API project
-2. **Database connection pooling** → Portable to any DB-backed service
-3. **JWT authentication middleware** → Portable to any auth scenario
-4. **Input validation schemas** → Patterns reusable, specifics domain-dependent
+1. **Error handling framework** -> Portable to any API project
+2. **Database connection pooling** -> Portable to any DB-backed service
+3. **JWT authentication middleware** -> Portable to any auth scenario
+4. **Input validation schemas** -> Patterns reusable, specifics domain-dependent
 
 ### Patterns Worth Generalizing
 
-1. **Repository pattern** → Create skill/template for any entity
-2. **Service orchestration** → Create skill for multi-step business logic
-3. **API error responses** → Create skill for consistent error handling
+1. **Repository pattern** -> Create skill/template for any entity
+2. **Service orchestration** -> Create skill for multi-step business logic
+3. **API error responses** -> Create skill for consistent error handling
 
 ### Domain-Specific (Not Reusable)
 
-1. **Order processing logic** → Specific to e-commerce domain
-2. **Inventory management** → Specific to this business
-3. **Payment integration** → Specific to Stripe, but pattern reusable
+1. **Order processing logic** -> Specific to e-commerce domain
+2. **Inventory management** -> Specific to this business
+3. **Payment integration** -> Specific to Stripe, but pattern reusable
 ```
 
 ---
@@ -1540,7 +1443,7 @@ Before submitting outputs, verify:
 - [ ] **plan.md is coherent**: Does architecture make sense given requirements?
 - [ ] **tasks.md is actionable**: Can team execute without additional guidance?
 - [ ] **intelligence-object.md is reusable**: Can skills apply to other projects?
-- [ ] **All files cross-reference**: Spec → Plan → Tasks flow logically?
+- [ ] **All files cross-reference**: Spec -> Plan -> Tasks flow logically?
 - [ ] **Evidence provided**: All claims backed by code locations (file:line)?
 - [ ] **Gaps identified**: Technical debt and improvements documented?
 - [ ] **Regeneration viable**: Could you rebuild this system better with these artifacts?
@@ -1598,9 +1501,9 @@ As the main request completes, you MUST create and complete a PHR (Prompt Histor
 2) Generate Title and Determine Routing:
    - Generate Title: 3–7 words (slug for filename)
    - Route is automatically determined by stage:
-     - `constitution` → `history/prompts/constitution/`
-     - Feature stages → `history/prompts/<feature-name>/` (spec, plan, tasks, red, green, refactor, explainer, misc)
-     - `general` → `history/prompts/general/`
+     - `constitution` -> `history/prompts/constitution/`
+     - Feature stages -> `history/prompts/<feature-name>/` (spec, plan, tasks, red, green, refactor, explainer, misc)
+     - `general` -> `history/prompts/general/`
 
 3) Create and Fill PHR (Shell first; fallback agent‑native)
    - Run: `.specify/scripts/bash/create-phr.sh --title "<title>" --stage <stage> [--feature <name>] --json`
@@ -1613,4 +1516,4 @@ As the main request completes, you MUST create and complete a PHR (Prompt Histor
 4) Validate + report
    - No unresolved placeholders; path under `history/prompts/` and matches stage; stage/title/date coherent; print ID + path + stage + title.
    - On failure: warn, don't block. Skip only for `/sp.phr`.
-"""
+

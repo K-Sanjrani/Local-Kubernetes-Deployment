@@ -19,7 +19,7 @@ const LoginPage = () => {
       console.log('With credentials:', { email, password: '***' });
 
       // Call the actual login API endpoint - using direct URL to ensure connection
-      const response = await axios.post('http://localhost:8000/auth/login', {
+      const response = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000'}/auth/login`, {
         email,
         password,
       }, {

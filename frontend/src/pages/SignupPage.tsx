@@ -31,7 +31,7 @@ const SignupPage = () => {
 
     try {
       // Call the actual signup API endpoint - using direct URL to ensure connection
-      const response = await axios.post('http://localhost:8000/auth/register', {
+      const response = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000'}/auth/register`, {
         email,
         password,
         first_name: name.split(' ')[0] || name, // Use first part of name as first name

@@ -1,0 +1,23 @@
+# Use the official Node.js runtime as the base image
+FROM node:18-alpine
+
+# Set the working directory in the container
+WORKDIR /app
+
+# Copy package.json and package-lock.json (if available)
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy the rest of the application code
+COPY . .
+
+# Temporarily patch the Vite config to disable opening the browser
+RUN sed -i 's/open: true/open: false/g' vite.config.ts || echo "Could not patch vite.config.ts, continuing..."
+
+# Expose the port the app runs on
+EXPOSE 3000
+
+# Define the command to run the application in development mode
+CMD ["npx", "vite", "--host", "0.0.0.0", "--port", "3000"]

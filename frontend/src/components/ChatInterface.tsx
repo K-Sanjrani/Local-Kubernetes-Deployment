@@ -19,7 +19,7 @@ const ChatInterface = () => {
   // Function to send message to our backend
   const sendMessageToBackend = async (message: string) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/${userId}/chat`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000'}/api/${userId}/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
